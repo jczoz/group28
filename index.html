@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
+<title>Ethics in Physical Therapy · Modules 5 &amp; 6 · Group Extra 28</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --backdrop:#ECE8E0; --paper:#FAF8F4; --card:#FFFFFF; --tint:#F2EFE9;
+  --ink:#14212B; --muted:#52606B; --brand:#0F5C5C; --on-brand:#FFFFFF;
+  --warm:#B85A2B; --warm-text:#99481F;
+  --ok:#1E6B45; --ok-bg:#EAF4EE; --err:#9E2F2F; --err-bg:#FAEBEB;
+  --line:#E3DFD7;
+  --serif:'Fraunces','Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'DM Sans','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+  --nav-h:64px;
+  color-scheme:light;
+}
+[data-theme="night"]{
+  --backdrop:#0B1116; --paper:#121B22; --card:#18242D; --tint:#1F2D37;
+  --ink:#ECE7DC; --muted:#A7B3BC; --brand:#74BDB5; --on-brand:#0D191E;
+  --warm:#E08C5E; --warm-text:#EBA179;
+  --ok:#84CDA2; --ok-bg:#173023; --err:#EE9C9C; --err-bg:#351E21;
+  --line:#2D3D48;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px;scroll-padding-bottom:88px}
+body{margin:0;background:var(--backdrop);color:var(--ink);font:400 16px/1.6 var(--sans)}
+[hidden]{display:none!important}
+h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.85rem}
+h3{font-size:1.3rem}
+h4{font-size:1.05rem}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* App shell */
+.app{max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--paper);padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px)}
+@media (min-width:441px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top-title{font:600 1.1rem/1.2 var(--serif);letter-spacing:-.01em}
+.theme-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.82rem;font-weight:500}
+.meter-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.meter{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:var(--brand);transform-origin:left;transform:scaleX(0);transition:transform .3s ease}
+.meter-row .num{font-size:.75rem;color:var(--muted);min-width:4ch;text-align:right}
+
+.tabs{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tab{position:relative;height:var(--nav-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--muted);font-size:.75rem;font-weight:500;transition:color .2s}
+.tab::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:2px;background:transparent;transition:background .2s}
+.tab[aria-current="page"]{color:var(--ink);font-weight:600}
+.tab[aria-current="page"]::before{background:var(--warm)}
+.tab .lock-mark{position:absolute;top:10px;left:calc(50% + 7px);width:13px;height:13px;color:var(--warm);stroke-width:1.8}
+
+main{padding:0 20px}
+.view{padding-top:24px}
+.view>*+*{margin-top:28px}
+.stack>*+*{margin-top:12px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:var(--on-brand);font-weight:600;font-size:.94rem;transition:opacity .2s,transform .2s,background .2s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.warn{background:transparent;color:var(--err);border-color:var(--err)}
+.btn.block{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Overview */
+.masthead{border-bottom:3px double var(--line);padding-bottom:22px}
+.masthead .course{color:var(--warm-text);font-weight:600;font-size:.92rem}
+.masthead h2{font-size:2.35rem;line-height:1.08;margin:10px 0 12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.stat{padding:12px 10px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font:500 1.45rem/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:.76rem;color:var(--muted);line-height:1.35;margin-top:4px}
+.register{display:flex;gap:3px;margin-top:8px}
+.register i{flex:1;height:18px;border:1px solid var(--line);border-radius:2px;background:var(--card);transition:background .25s}
+.register i.on{background:var(--brand);border-color:var(--brand)}
+.register i.split{margin-left:8px}
+.register-key{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);margin-top:6px}
+.journey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.journey>*+*{margin-top:12px}
+.journey-head{display:flex;gap:14px;align-items:flex-start}
+.journey-no{font:500 2rem/1 var(--mono);color:var(--brand);border-right:1px solid var(--line);padding-right:14px}
+.journey.locked{background:var(--tint)}
+.journey.locked .journey-no{color:var(--muted)}
+.lock-note{display:flex;gap:10px;font-size:.9rem;color:var(--muted)}
+.lock-note .ico{color:var(--warm);margin-top:2px}
+.gate-banner{border:1px solid var(--warm);border-radius:10px;background:var(--card);padding:14px}
+.gate-banner>*+*{margin-top:10px}
+.foot{border-top:1px solid var(--line);padding:16px 0 0;font-size:.75rem;color:var(--muted);text-align:center}
+
+/* Module headings */
+.mod-head{border-bottom:3px double var(--line);padding-bottom:18px}
+.mod-head p{margin-top:8px}
+.section-head p{margin-top:4px}
+
+/* Module 5 */
+.seg{display:grid;grid-template-columns:.6fr 1fr 1.35fr;border:1px solid var(--line);border-radius:10px;background:var(--tint);padding:3px;gap:3px}
+.seg button{min-height:44px;border:1px solid transparent;border-radius:8px;background:none;font-size:.76rem;font-weight:500;color:var(--muted);padding:2px 4px;line-height:1.25}
+.seg button[aria-pressed="true"]{background:var(--card);border-color:var(--line);color:var(--ink);font-weight:600}
+.search{position:relative}
+.search .ico{position:absolute;left:14px;top:14px;color:var(--muted)}
+.search input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px 0 44px;font-size:1rem}
+.search input::placeholder{color:var(--muted)}
+.part-title{padding-top:12px;font-size:1.1rem}
+.std{background:var(--card);border:1px solid var(--line);border-radius:12px;transition:border-color .2s}
+.std.open{border-color:var(--brand)}
+.std-head{width:100%;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 14px;border:0;background:none;text-align:left;border-radius:12px}
+.std-no{font:500 .95rem var(--mono);color:var(--brand);min-width:2.2ch}
+.std-title{flex:1;font:600 1.06rem/1.3 var(--serif);letter-spacing:-.01em}
+.chev{transition:transform .25s;color:var(--muted)}
+.open .chev{transform:rotate(180deg)}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s ease,visibility .26s}
+.fold>div{overflow:hidden;min-height:0}
+.open .fold{grid-template-rows:1fr;visibility:visible}
+.std-body{padding:2px 16px 16px}
+.std-body>*+*{margin-top:14px}
+blockquote{margin:0;border-left:2px solid var(--warm);padding-left:14px;font:italic 400 1.05rem/1.55 var(--serif)}
+.label{font-weight:600;font-size:.86rem;color:var(--warm-text)}
+.subs{list-style:none}
+.subs li{padding:9px 0;border-top:1px solid var(--line)}
+.subs b{display:block;font-weight:600;font-size:.93rem}
+.subs span{display:block;font-size:.9rem;color:var(--muted)}
+.numlist{padding-left:1.7em}
+.numlist li{padding:3px 0 3px 4px;font-size:.93rem}
+.numlist li::marker{font-family:var(--mono);font-size:.8rem;color:var(--brand)}
+.std-foot{border-top:1px solid var(--line);display:flex;justify-content:flex-end;padding:0 6px}
+.mark{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:0;background:none;font-size:.82rem;font-weight:500;color:var(--muted);border-radius:8px}
+.mark .box{width:18px;height:18px;border:1.5px solid var(--muted);border-radius:5px;display:grid;place-items:center}
+.mark .box .ico{width:14px;height:14px;opacity:0}
+.mark[aria-pressed="true"]{color:var(--ok);font-weight:600}
+.mark[aria-pressed="true"] .box{border-color:var(--ok);background:var(--ok-bg)}
+.mark[aria-pressed="true"] .box .ico{opacity:1}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
+
+/* Assessment */
+.gate{border-top:3px double var(--line);padding-top:24px}
+.score-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:1px solid var(--line);background:var(--tint);border-radius:10px;padding:10px 14px;font-size:.9rem}
+.score-line .num{font-weight:600;white-space:nowrap}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.q>*+*{margin-top:12px}
+.q.case{border-top:3px solid var(--warm)}
+.q-kind{font-size:.85rem;font-weight:600;color:var(--warm-text)}
+.scenario{background:var(--tint);border-radius:8px;padding:12px 14px;font-size:.94rem}
+.stem{font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:.93rem;line-height:1.45;transition:border-color .2s,background .2s}
+.opt .key{font:500 .82rem/1.6 var(--mono);color:var(--muted)}
+.opt:not(:disabled):hover{border-color:var(--brand)}
+.opt:disabled{cursor:default;color:var(--muted)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:var(--ink)}
+.opt.wrong{border-color:var(--err);background:var(--err-bg);color:var(--ink)}
+.fb{border-radius:10px;padding:12px 14px;font-size:.92rem}
+.fb>*+*{margin-top:8px}
+.fb.right{background:var(--ok-bg)}
+.fb.wrong{background:var(--err-bg)}
+.fb-head{display:flex;align-items:center;gap:8px;font-weight:600}
+.fb.right .fb-head{color:var(--ok)}
+.fb.wrong .fb-head{color:var(--err)}
+.cite{font-size:.82rem;font-weight:600}
+.unlock{border:1px solid var(--ok);border-radius:14px;background:var(--card);padding:20px}
+.unlock>*+*{margin-top:12px}
+.unlock .ico.big{width:32px;height:32px;color:var(--ok)}
+
+/* Module 6 */
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.85rem;font-weight:500}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.panel>*+*{margin-top:10px}
+.bul{list-style:none}
+.bul li{position:relative;padding:5px 0 5px 18px;font-size:.95rem}
+.bul li::before{content:"";position:absolute;left:2px;top:calc(.8em + 5px);width:8px;height:1.5px;background:var(--warm)}
+.tiles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tiles li{background:var(--card);padding:11px 12px;font-size:.9rem;line-height:1.4}
+.step-group{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.step-group span{font-size:.86rem;font-weight:600;line-height:1.3}
+.step-btns{display:grid;grid-template-columns:repeat(3,48px);gap:6px}
+.step-btns button{height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:500 .95rem var(--mono);transition:background .2s,border-color .2s,color .2s}
+.step-btns button[aria-pressed="true"]{background:var(--warm);border-color:var(--warm);color:var(--paper);font-weight:600}
+.step-panel{border-color:var(--warm);min-height:200px}
+.step-nav{display:flex;justify-content:space-between;gap:10px;padding-top:6px}
+.step-nav .btn{min-height:44px}
+.step-nav .btn:disabled{opacity:.4;cursor:default}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ptabs button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--tint);font:600 .98rem var(--serif);transition:background .2s,color .2s}
+.ptabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo div{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--tint);font-size:.88rem;line-height:1.45}
+.duo b{display:block;margin-bottom:4px;font-size:.93rem}
+
+/* Completion */
+.cert{background:var(--card);border:1px solid var(--ink);border-radius:8px;padding:6px}
+.cert-in{border:1px solid var(--line);border-radius:4px;padding:24px 18px;text-align:center}
+.cert-in>*+*{margin-top:14px}
+.cert h2{font-size:1.6rem}
+.cert .who{font:600 1.55rem/1.25 var(--serif)}
+.cert dl{margin:18px 0 0;text-align:left;border-top:1px solid var(--line)}
+.cert dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.cert dt{color:var(--muted)}
+.cert dd{margin:0;font-weight:600;text-align:right}
+.level{font:600 1.35rem var(--serif);color:var(--warm-text)}
+
+dl.credits{margin:0;border-top:1px solid var(--line)}
+dl.credits div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+dl.credits dt{color:var(--muted);font-size:.88rem}
+dl.credits dd{margin:0;font-weight:500}
+.confirm{border:1px solid var(--err);border-radius:10px;background:var(--err-bg);padding:14px}
+.confirm>*+*{margin-top:12px}
+
+@media (max-width:360px){
+  main{padding:0 14px}
+  .top{padding-left:14px;padding-right:14px}
+  .masthead h2{font-size:2rem}
+  .duo{grid-template-columns:1fr}
+  .step-group{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  :root,[data-theme="night"]{--backdrop:#fff;--paper:#fff;--card:#fff;--tint:#fff;--ink:#14212B;--muted:#52606B;--brand:#0F5C5C;--warm:#B85A2B;--warm-text:#99481F;--line:#CFCAC0;color-scheme:light}
+  @page{margin:14mm}
+  body{background:#fff}
+  .app{max-width:none;min-height:0;border:0;padding:0}
+  .top,.tabs,.no-print{display:none!important}
+  main{padding:0}
+  .view{padding:0}
+  .cert{max-width:150mm;margin:0 auto;break-inside:avoid}
+}
+</style>
+</head>
+<body data-view="overview">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.5 12 6zM12 6v14"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 7a3 3 0 006 0zM19 7l-3 7a3 3 0 006 0z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 017.8-1.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.500z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 012-2h12a2 2 0 012 2v7h-3M7 14h10v7H7z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="top-title" id="screenTitle">Overview</div>
+      <button type="button" class="theme-btn" id="themeBtn"></button>
+    </div>
+    <div class="meter-row">
+      <div class="meter" id="meter" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <span class="num" id="meterText">0%</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript><p style="padding-top:24px">Please turn on JavaScript to use this course app. It runs the module lock, the quizzes and your saved progress.</p></noscript>
+
+    <!-- Overview -->
+    <section class="view" id="view-overview">
+      <div class="masthead">
+        <p class="course">Ethics in Physical Therapy</p>
+        <h2>Standards of practice, and deciding well</h2>
+        <p class="muted">Two lectures from Ass. Prof. Aya Khalil, arranged for study on your phone. Read the standards, apply them to a patient case, and the second module opens.</p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div>
+        <div class="register" id="register" aria-hidden="true"></div>
+        <div class="register-key"><span>Services, 12 standards</span><span>Practitioners, 10 standards</span></div>
+      </div>
+      <div class="stack" id="journeys"></div>
+      <p class="foot">Awad Mohamed Abdelhamid · <span class="mono">25101435</span> · Group Extra 28</p>
+    </section>
+
+    <!-- Module 5 -->
+    <section class="view" id="view-mod5" hidden>
+      <div class="mod-head">
+        <h2>International Standards for Physical Therapy Services</h2>
+        <p class="muted">Module 5. Open a standard to read it, then mark it reviewed. The assessment at the end unlocks Module 6.</p>
+      </div>
+      <div class="stack">
+        <div class="seg" id="seg" role="group" aria-label="Filter standards">
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="1">Part I · Services (12)</button>
+          <button type="button" data-filter="2">Part II · Practitioners (10)</button>
+        </div>
+        <label class="search">
+          <span class="sr">Search standards</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="search" placeholder="Search: record, fiscal, research" autocomplete="off">
+        </label>
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <span class="small muted" id="resultCount" aria-live="polite"></span>
+          <button type="button" class="btn ghost" data-action="jump" data-target="gate5">Go to assessment</button>
+        </div>
+      </div>
+      <div class="stack" id="standards"></div>
+      <div class="gate stack" id="gate5"></div>
+    </section>
+
+    <!-- Module 6 -->
+    <section class="view" id="view-mod6" hidden>
+      <div id="m6Locked" class="stack"></div>
+      <div id="m6Content" class="view" style="padding-top:0"></div>
+    </section>
+
+    <!-- Completion -->
+    <section class="view" id="view-done" hidden></section>
+
+    <!-- Credits -->
+    <section class="view" id="view-credits" hidden>
+      <div class="mod-head"><h2>Credits</h2></div>
+      <dl class="credits">
+        <div><dt>Course</dt><dd>Ethics in Physical Therapy</dd></div>
+        <div><dt>Activity</dt><dd>Extracurricular Mobile Application (Modules 5 &amp; 6)</dd></div>
+        <div><dt>Group</dt><dd>Extra 28</dd></div>
+        <div><dt>Student</dt><dd>Awad Mohamed Abdelhamid</dd></div>
+        <div><dt>Student ID</dt><dd class="mono">25101435</dd></div>
+        <div><dt>Instructor</dt><dd>Ass. Prof. Aya Khalil</dd></div>
+      </dl>
+      <div class="stack">
+        <h3>Method</h3>
+        <p>Module content is taken from two course lectures: “International Standards for Physical Therapy Services” (25 slides) and “Decision Making, Lecture 7” (24 slides). Standard statements are quoted from the slides. The applied questions and case scenarios were written for this activity to practise those points; the patients in them are fictional.</p>
+        <p class="small muted">Progress is saved only in this browser, on this device.</p>
+      </div>
+      <div class="stack" id="resetCredits"></div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main">
+    <button type="button" class="tab" data-view="overview"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Overview</button>
+    <button type="button" class="tab" data-view="mod5"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Mod 5</button>
+    <button type="button" class="tab" data-view="mod6"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg>Mod 6<svg class="ico lock-mark" id="navLock" role="img" aria-label="locked"><use href="#i-lock"/></svg></button>
+    <button type="button" class="tab" data-view="credits"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>Credits</button>
+  </nav>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ---------- Module 5 content ---------- */
+// Each entry: title, q = standard statement, text = interpretation, subs = [heading, detail], lists
+const PART1 = [
+  { title:'Statement of Purpose',
+    q:'There is a written statement of purpose for the physical therapy services',
+    text:'The statement of purpose defines the goals of the physical therapy service as they relate to the needs of the patients, the total facility, and the community. It is regularly reviewed and evaluated by physical therapy staff.' },
+  { title:'Qualified Direction',
+    q:'The physical therapy service is under the direction of a qualified physical therapist',
+    text:'All physical therapists must be graduates of a physical therapy education program accredited by authorized agency “Academic training courses, Faculties of Physical Therapy”.' },
+  { title:'Physical Plan & Space',
+    q:'The physical plan is planned, constructed and equipped to provide adequate space and proper environment to meet the professional, educational and administrative needs of the service with safety and efficiency',
+    text:'Adequate space for examining and treating patients, teaching, storage, and staff facilities. Considers floors, walls, entrances, exits, electrical and water supply, free from architectural barriers.' },
+  { title:'Equipment Standards',
+    q:'Equipment is available in the quantity and of the quality and variety necessary to fulfill the needs and purposes of the service',
+    subs:[['Service & Admin Needs','Meets educational and administrative service needs.'],
+          ['Inspection & Grounding','New equipment tested; electrical units grounded.'],
+          ['Emergency Supplies','Ready supplies for medical emergencies.']] },
+  { title:'Organizational Plan',
+    q:'There is a written organizational plan for the physical therapy service',
+    subs:[['Institutional Compatibility','Aligned with institution and service purpose.'],
+          ['Authority & Communication','Defines internal and organizational reporting lines.'],
+          ['Annual Review','The organizational plan is reviewed annually.']] },
+  { title:'Written Procedures',
+    q:'The physical therapy service establishes and periodically reviews written procedures which encompass the administrative aspects of departmental operation',
+    lists:[['12 Key Administrative Procedures',['Statement of the physical therapy service','Job descriptions for all positions','Adjudicating personnel grievances','Patient intake policy','Conditions of employment','Accidents & medical emergencies','Standing orders','Emergency and evaluation plan','Requisition of equipment & supplies','Maintenance & repair of equipment','Institution & PT organizational plan','Record keeping']],
+           ['The Patient Record Shall Include',['Patient care plan','Reevaluation','Progress notes','Discharge summary','Follow-up care']]] },
+  { title:'Fiscal Management',
+    q:'Fiscal management of the physical therapy service is based on sound accounting principles that will develop and maintain financial stability of the service and provide a basis for determining charges for services rendered',
+    text:'Fiscal = public or government money.',
+    subs:[['Itemized Accounting System','Identifies by item the cost of operation and the income received for services provided.'],
+          ['Service Charge Basis','Based on costs for providing services plus, if indicated, a reasonable and customary margin for profit.']] },
+  { title:'Patient Plan of Care',
+    q:'A plan of care for each patient is developed by the physical therapist in consultation with the referring physician',
+    subs:[['Written Plan','Formal written plan of care.'],
+          ['Initial Evaluation','Baseline clinical patient evaluation.'],
+          ['Goals & Procedures','Treatment goals and procedures.'],
+          ['Active Participation','Patient and family actively participate.']] },
+  { title:'Care Coordination',
+    q:'There is coordination of physical therapy care within the service and with other services designed to provide for effective delivery of the total care program',
+    text:'There are communications between the personnel of the physical therapy service and other services to plan and review the patient’s total care program.' },
+  { title:'Continuing Education',
+    q:'There is a written plan or a program of continuing education for all personnel within the physical therapy service',
+    text:'Physical therapy personnel contribute to educational programs (professional meetings, conferences, short meetings) within the institution and community, and are encouraged to pursue graduate education for professional growth.' },
+  { title:'Research Projects',
+    q:'The physical therapy service conducts or participates in research projects that may contribute knowledge for improved patient care and for the growth of physical therapy as a profession',
+    subs:[['Departmental Scope','Project types determined by departmental facilities.'],
+          ['Research Publication','Staff members encouraged to publish research results.']] },
+  { title:'Quality Assessment',
+    q:'The physical therapy service has a program for the assessment of quality of all aspects of the service',
+    subs:[['Step 1: Regular Intervals','Assessment occurs at regular intervals.'],
+          ['Step 2: Method Evaluation','Assessment methods routinely evaluated.'],
+          ['Step 3: Objective Assurance','All service aspects reviewed and met.']] }
+];
+
+const PART2 = [
+  { title:'Personal Qualities',
+    q:'The physical therapist possesses those characteristics necessary [for] optimal performance in his profession',
+    text:'These are the characteristics that contribute to optimal performance. These include all essential qualifications of physical therapist.' },
+  { title:'Ethical Conduct',
+    q:'The physical therapist maintains ethical standards of practice',
+    text:'The physical therapist abides (acts in accordance with, is faithful to) by the codes of ethics including all laws and policies that regulate the practice of physical therapy.' },
+  { title:'Patient Management',
+    q:'The physical therapist develops a plan of care for each patient referred to him and is responsible for its implementation and modification as necessary',
+    text:'The physical therapist will evaluate each patient referred to him, will subsequently develop a plan of care if indicated, and will be responsible for its implementation and modification as necessary.' },
+  { title:'Administrative Skills',
+    q:'The physical therapist has knowledge of administration sufficient for his level of responsibility',
+    subs:[['Structure & Policy','Institutional structure and operational policies.'],
+          ['Fiscal Policies','Fee structures and operational costs.'],
+          ['Supervision','Principles of supervision and communication.'],
+          ['Relationships','Effective inter-personal relationships.']] },
+  { title:'Interdisciplinary Care',
+    q:'The physical therapist communicates with other disciplines and works cooperatively to provide comprehensive patient care',
+    text:'The physical therapist is aware of the qualifications and functions of other disciplines involved with comprehensive patient care, and interacts through formal and informal means, written and spoken communication, case conferences and periodic written reports.' },
+  { title:'Professional Growth',
+    q:'The physical therapist maintains a high level of professional competence by continued participation in learning experiences',
+    subs:[['Educational Activities','Refreshes basic principles and provides new clinical knowledge.'],
+          ['Literature Updates','Familiarity with current physical therapy literature.']] },
+  { title:'Research',
+    q:'The physical therapist understands the significance of research and, when possible, participates in research activities',
+    subs:[['1. Recognize & Support','Assists researchers and values integral research.'],
+          ['2. Interpret Studies','Basic understanding of research study interpretation.'],
+          ['3. Conduct Research','Sufficient knowledge of research methodology.']] },
+  { title:'Consultation',
+    q:'The physical therapist serving as a consultant has the requisite knowledge and skills to provide an effective service',
+    text:'The physical therapist understands and demonstrates that consultation is a process involving the purposeful exchange of information between the consultant and the patient, developed through specialized training or experience.' },
+  { title:'Community Responsibility',
+    q:'The physical therapist has a responsibility to the community in matters relating to physical therapy and to the delivery of health care',
+    subs:[['Public & Medical Outreach','Informs community and physicians of service value and utilization.'],
+          ['Health & Social Planning','Participates in planning and delivering health and social services.']] },
+  { title:'Educational Duty',
+    q:'The physical therapist has a responsibility to the profession in matters relating to education and possesses skills commensurate with his degree of responsibility',
+    subs:[['Target Programs','Includes programs for patients, families, students, physicians, colleagues and the public.'],
+          ['Educational Concepts','Applies basic educational concepts of design, implementation and evaluation of learning experiences.']] }
+];
+const TOTAL_STD = PART1.length + PART2.length;
+
+/* ---------- Module 6 content ---------- */
+const STEPS = [
+  ['Identify the decision', ['Clearly define the nature of the decision that must be made.']],
+  ['Gather relevant information', ['Collect pertinent information.','Identify the best information sources.','Use both internal and external sources.']],
+  ['Identify the alternatives', ['Identify all possible and desirable alternatives.']],
+  ['Weigh the evidence', ['Evaluate each alternative.','Determine whether the identified need will be met.','Prioritize alternatives based on personal values.']],
+  ['Choose among alternatives', ['Select the best option or a combination of options.']],
+  ['Take action: develop and implement a plan', ['Begin implementing the selected alternative.']],
+  ['Review your decision and its consequences', ['Evaluate whether the decision solved the identified need.','Repeat steps if necessary.','Gather additional information or explore new alternatives.']]
+];
+const GROUPS = [['Define and explore',[0,1,2]], ['Evaluate and act',[3,4,5]], ['Review and consequences',[6]]];
+
+const ul = a => '<ul class="bul">' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+const ol = a => '<ol class="numlist">' + a.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+const tiles = a => '<ul class="tiles">' + a.map(x => '<li>' + x + '</li>').join('') + '</ul>';
+const panel = (title, body) => '<div class="panel"><h4>' + title + '</h4>' + body + '</div>';
+
+const PILLARS = [
+  ['Beneficence', ul(['Obligation to act for the benefit of the patient','Protect rights of others','Prevent harm','Help persons with disabilities','Rescue people in danger','Promote welfare and positive benefits','Support society through ethical practice'])],
+  ['Nonmaleficence', ul(['Obligation not to harm the patient','Do not cause pain or suffering','Do not incapacitate','Do not deprive others of the goods of life','Weigh benefits against burdens of treatment','Essential in end-of-life care decisions'])],
+  ['Autonomy',
+    ul(['May be overridden when patient actions harm others','Does not apply to individuals lacking decision-making capacity','Includes considerations for children and individuals with developmental, mental, or physical disorders','Capacity assessments may be required']) +
+    '<h4>Relational autonomy</h4>' +
+    ul(['Shaped by social relationships','Influenced by gender, ethnicity, and culture','Family-centered decision-making may be preferred in some cultures','Cultural views affect informed consent and truth-telling practices']) +
+    '<h4>Respecting autonomy</h4>' +
+    ul(['Requires critical examination of paternalistic medical practice','Requires disclosure of medical information','Supports informed consent, truth-telling, confidentiality, and patient self-determination'])],
+  ['Justice',
+    ul(['Fair and equitable treatment of persons','Distributive justice relates to healthcare resource allocation']) +
+    '<h4>Six distribution principles</h4>' +
+    tiles(['Equal share','According to need','According to effort','According to contribution','According to merit','According to free-market exchange']) +
+    '<h4>In healthcare practice</h4>' +
+    ol(['Allocation of scarce resources','Equipment and diagnostic tests','Medication allocation','Organ transplantation','Care of uninsured patients','Allocation of physician time','Avoidance of conflicts of interest','Selecting cost-effective treatments when equally effective alternatives exist'])]
+];
+
+/* ---------- Assessment bank ---------- */
+// options: [text, why it is wrong]. The correct option has no "why".
+const QUIZ = {
+  5: { pass:3, items:[
+    { id:'a1', kind:'Applied question 1',
+      stem:'Your department has just received a new electrical stimulator. Before it is used on a patient, what does the equipment standard require?',
+      options:[
+        ['Enter it in the itemized accounting system and begin supervised use while staff learn the settings','Itemized accounting tracks cost and income. It does not show that the unit is safe to use.'],
+        ['Test the new unit and make sure it is electrically grounded before it enters clinical service'],
+        ['Add it to a departmental research project and publish results once enough patients are treated','Research projects do not replace the safety check on new equipment.'],
+        ['Approve it at the next annual review of the organizational plan and use it from that date','The annual review concerns the organizational plan, not equipment safety.']],
+      answer:1, cite:'Part I, Standard 4: Equipment Standards',
+      why:'New equipment is tested and electrical units are grounded. The same standard expects supplies to be ready for medical emergencies.' },
+    { id:'a2', kind:'Applied question 2',
+      stem:'A department head is setting the charge for a new type of treatment session. Which approach is consistent with fiscal management?',
+      options:[
+        ['Match the highest fee charged by nearby clinics, whatever the department’s own costs are','Charges are based on the cost of providing the service, not on what others ask.'],
+        ['Charge one flat fee for every service so that individual cost items need not be recorded','An itemized system identifies cost of operation and income item by item.'],
+        ['Base it on the cost of providing the service plus, if indicated, a reasonable and customary margin'],
+        ['Set every charge below cost so that the service can never be seen as making a profit','Fiscal management must maintain the financial stability of the service.']],
+      answer:2, cite:'Part I, Standard 7: Fiscal Management',
+      why:'Sound accounting keeps the service financially stable. An itemized system records costs and income, and the charge rests on cost plus, where indicated, a reasonable margin.' },
+    { id:'a3', kind:'Applied question 3',
+      stem:'A clinic reviewed the quality of its gait-training service once, three years ago, and not since. Which change brings it into line with quality assessment?',
+      options:[
+        ['Repeat the review only when a patient or referring physician files a formal complaint','Assessment happens at regular intervals, not only after complaints.'],
+        ['Assess all aspects of the service at regular intervals and routinely evaluate the methods used'],
+        ['Review the busiest services each year and leave the remaining ones to staff judgement','The standard covers all aspects of the service.'],
+        ['Keep the original tool unchanged for good so that every future result can be compared with it','Assessment methods themselves must be routinely evaluated.']],
+      answer:1, cite:'Part I, Standard 12: Quality Assessment',
+      why:'The cycle has three parts: regular intervals, routine evaluation of the assessment methods, and assurance that all service aspects are reviewed and met.' },
+    { id:'c1', kind:'Case scenario', isCase:true,
+      scenario:'Mrs. Hoda, 62, is referred by her physician three weeks after a stroke. Her daughter attends with her. Omar, her physical therapist, learns that she also sees a speech-language therapist and tires badly in the afternoons.',
+      stem:'What should Omar do?',
+      options:[
+        ['Start the exercises named on the referral today and write a plan only if progress turns out to be slow','Each patient needs an evaluation and a formal written plan of care.'],
+        ['Write a detailed plan on his own and share it with the family and other services at discharge','The plan is made with the referring physician, involves patient and family, and is reviewed with other services.'],
+        ['Ask the speech-language therapist to set the physical therapy goals, having known her longer','Cooperation does not transfer responsibility: the physical therapist develops and implements the plan.'],
+        ['Evaluate her, plan with the physician, involve her and her daughter, coordinate with other services, and adjust']],
+      answer:3, cite:'Part I, Standards 8 and 9; Part II, Standards 3 and 5',
+      why:'A written plan with baseline evaluation and goals is developed with the referring physician, patient and family take part, and care is coordinated through case conferences and written reports. Her afternoon fatigue is a reason to modify and time the plan.' }
+  ]},
+  6: { pass:4, items:[
+    { id:'b1', kind:'Applied question 1',
+      stem:'A therapist has defined the problem, gathered history and test results, and listed three treatment approaches. In the 7-step process, what comes next?',
+      options:[
+        ['Start the approach used most often in the clinic and then watch how the patient responds','Taking action is step 6. The alternatives have not been evaluated yet.'],
+        ['Weigh the evidence for each approach against the identified need and personal values'],
+        ['Review the consequences of the decision and begin exploring a fresh set of alternatives','Review is step 7 and follows action.'],
+        ['Redefine the decision so that only one of the three approaches remains on the list','Narrowing the question to force an answer skips the evaluation.']],
+      answer:1, cite:'7-step process, step 4: Weigh the evidence',
+      why:'After identifying alternatives (step 3), each is evaluated: will it meet the need, and how does it rank against the person’s values?' },
+    { id:'b2', kind:'Applied question 2',
+      stem:'A patient says, “I would rather you chose the exercise programme for me.” What is the best response?',
+      options:[
+        ['Insist that the patient picks an option alone, because autonomy requires an active role','Some patients prefer a passive role. Forcing an active one ignores that preference.'],
+        ['Choose a programme without further discussion, since the patient has given up any say','A passive role does not remove the need for understanding and disclosure.'],
+        ['Respect that preference, still explain the options and risks, and choose in line with their values'],
+        ['Postpone treatment until the patient agrees to take an active part in each decision','This withholds benefit and does not respect the patient’s preference.']],
+      answer:2, cite:'Shared Medical Decision Making; Respecting Autonomy',
+      why:'Shared decision making allows active or passive roles. Options should still reflect the patient’s preferences, and the patient should understand risks and benefits. A decision aid may help.' },
+    { id:'b3', kind:'Applied question 3',
+      stem:'In end-of-life care, an intensive mobilisation session would cause marked pain and offer very little gain. Which reasoning applies nonmaleficence?',
+      options:[
+        ['Weigh the burden against the benefit and change the plan so as to avoid needless suffering'],
+        ['Continue with the session, because any measurable gain justifies the discomfort involved','This skips the weighing of benefits against burdens.'],
+        ['Stop all physical therapy, because no treatment is permitted near the end of life','The principle asks for weighing each treatment, not withdrawing all care.'],
+        ['Continue as planned unless a relative objects to the session on the patient’s behalf','The duty not to cause pain does not wait for a relative to object.']],
+      answer:0, cite:'Medical ethics pillar: Nonmaleficence',
+      why:'Do not cause pain or suffering, and weigh benefits against burdens. The lecture marks this as essential in end-of-life care.' },
+    { id:'d1', kind:'Case scenario 1: autonomy and beneficence', isCase:true,
+      scenario:'Mr. Adel, 72, is four days after hip surgery. He understands his condition and has decision-making capacity, but refuses gait training because he fears the pain. You are confident that early walking would help him.',
+      stem:'What do you do?',
+      options:[
+        ['Go ahead with gait training while reassuring him, because acting for his benefit outweighs refusal','This is paternalism. Beneficence does not override an informed refusal by a person with capacity.'],
+        ['Record the refusal and discharge him from physical therapy without discussing it any further','This abandons the duty to act for his benefit and to make sure he understands the consequences.'],
+        ['Explain the risks and benefits of walking or not, explore his fear, offer options, respect his choice'],
+        ['Ask his son to consent on his behalf so that training can go ahead despite what he has said','He has capacity. Family involvement may support him but does not replace his consent.']],
+      answer:2, cite:'Autonomy and Respecting Autonomy; Beneficence; Shared Decision Making',
+      why:'Beneficence asks you to act for his good, and autonomy asks you to disclose information and support self-determination. His refusal harms no one else, so there is no ground to override it. Offer pain timing or smaller goals, then review the decision (step 7).' },
+    { id:'d2', kind:'Case scenario 2: distributive justice', isCase:true,
+      scenario:'Your clinic has one body-weight-support treadmill with four free slots a week. A private patient offers to pay extra for all four. An uninsured patient with an incomplete spinal cord injury is likely to gain greatly. Several others would do equally well with over-ground training.',
+      stem:'How should the slots be allocated?',
+      options:[
+        ['Give all four to the patient who pays extra, since the added income supports the whole clinic','Free-market exchange is a listed principle, but letting payment decide here sets aside need and invites a conflict of interest.'],
+        ['Set open criteria on need and expected benefit, apply them to all, and offer others equal alternatives'],
+        ['Give one slot each to the first four people who ask, without looking at their clinical findings','Equal share is a listed principle, but order of asking ignores need when alternatives differ.'],
+        ['Let each therapist hold slots for their own patients and review the arrangement after complaints','Private reservation is neither transparent nor equitable.']],
+      answer:1, cite:'Justice: distributive justice (according to need)',
+      why:'Fair and equitable treatment includes care of uninsured patients, allocation of scarce resources, avoiding conflicts of interest, and choosing cost-effective options when they are equally effective.' }
+  ]}
+};
+const ALL_Q = QUIZ[5].items.concat(QUIZ[6].items);
+
+/* ---------- State ---------- */
+const KEY = 'ethicsPT.extra28.v1';
+const fresh = () => ({ theme:'paper', view:'overview', filter:'all', reviewed:{}, answers:{}, passed:{}, completedOn:'', step:0, pillar:0 });
+
+function load() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (saved && typeof saved === 'object') return Object.assign(fresh(), saved);
+  } catch (e) { /* storage blocked or corrupt: start clean */ }
+  return fresh();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* keep working in memory */ }
+}
+let state = load();
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const icon = (name, cls) => '<svg class="ico ' + (cls || '') + '" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+const reviewedCount = () => Object.keys(state.reviewed).filter(k => state.reviewed[k]).length;
+const isRight = q => !!state.answers[q.id] && state.answers[q.id].choice === q.answer;
+const score = mod => QUIZ[mod].items.filter(isRight).length;
+const firstTry = () => ALL_Q.filter(q => state.answers[q.id] && state.answers[q.id].first).length;
+const unlocked = () => !!state.passed[5];
+const finished = () => !!state.passed[5] && !!state.passed[6];
+
+/* ---------- Header, theme, navigation ---------- */
+const TITLES = { overview:'Overview', mod5:'Module 5', mod6:'Module 6', done:'Completion', credits:'Credits' };
+
+function renderChrome() {
+  const night = state.theme === 'night';
+  document.documentElement.dataset.theme = night ? 'night' : 'paper';
+  document.querySelector('meta[name="theme-color"]').content = night ? '#121B22' : '#FAF8F4';
+  $('#themeBtn').innerHTML = icon(night ? 'moon' : 'sun') + (night ? 'Night Ink' : 'Paper');
+  $('#themeBtn').setAttribute('aria-label', 'Reading mode: ' + (night ? 'Night Ink' : 'Paper') + '. Switch mode');
+
+  const pct = Math.round(reviewedCount() / TOTAL_STD * 40 + (state.passed[5] ? 30 : 0) + (state.passed[6] ? 30 : 0));
+  $('#meter i').style.transform = 'scaleX(' + pct / 100 + ')';
+  $('#meter').setAttribute('aria-valuenow', pct);
+  $('#meterText').textContent = pct + '%';
+
+  $('#navLock').toggleAttribute('hidden', unlocked());
+  const navView = state.view === 'done' ? 'mod6' : state.view;
+  $$('.tab').forEach(t => {
+    if (t.dataset.view === navView) t.setAttribute('aria-current', 'page');
+    else t.removeAttribute('aria-current');
+  });
+  $('#screenTitle').textContent = TITLES[state.view];
+}
+
+function show(view, target) {
+  if (!TITLES[view] || (view === 'done' && !finished())) view = 'overview';
+  state.view = view;
+  save();
+  document.body.dataset.view = view;
+  $$('main > .view').forEach(v => { v.hidden = v.id !== 'view-' + view; });
+  if (view === 'overview') renderOverview();
+  if (view === 'mod6') renderMod6();
+  if (view === 'done') renderDone();
+  if (view === 'credits') renderReset('#resetCredits');
+  renderChrome();
+  if (target) jump(target); else window.scrollTo(0, 0);
+}
+
+function jump(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.setAttribute('tabindex', '-1');
+  el.focus({ preventScroll:true });
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block:'start' });
+}
+
+/* ---------- Overview ---------- */
+function renderOverview() {
+  const open = unlocked();
+  const read = reviewedCount();
+  $('#stats').innerHTML =
+    '<div class="stat"><b>' + read + '/' + TOTAL_STD + '</b><span>Standards Reviewed</span></div>' +
+    '<div class="stat"><b>' + (score(5) + score(6)) + '/' + ALL_Q.length + '</b><span>Quiz Score</span></div>' +
+    '<div class="stat"><b>' + (open ? 2 : 1) + '/2</b><span>Modules Unlocked</span></div>';
+
+  let cells = '';
+  [[1, PART1], [2, PART2]].forEach(([p, list]) => list.forEach((s, i) => {
+    cells += '<i class="' + (state.reviewed[p + '-' + (i + 1)] ? 'on' : '') + (p === 2 && i === 0 ? ' split' : '') + '"></i>';
+  }));
+  $('#register').innerHTML = cells;
+
+  const m5 = '<article class="journey"><div class="journey-head"><span class="journey-no">05</span><div>' +
+    '<h3>International Standards</h3><p class="small muted">12 service standards and 10 practitioner standards</p></div></div>' +
+    '<p class="small"><span class="num">' + read + '</span> of <span class="num">' + TOTAL_STD + '</span> reviewed. ' +
+    (state.passed[5] ? 'Assessment passed.' : 'Assessment not yet passed.') + '</p>' +
+    '<button type="button" class="btn block" data-action="go" data-view="mod5">' +
+    (state.passed[5] ? 'Review Module 5' : read ? 'Continue Module 5' : 'Start Module 5') + '</button></article>';
+
+  const head6 = '<div class="journey-head"><span class="journey-no">06</span><div><h3>Clinical &amp; Ethical Decision Making</h3>' +
+    '<p class="small muted">7-step process and the four pillars of medical ethics</p></div></div>';
+
+  const m6 = open
+    ? '<article class="journey">' + head6 +
+      '<p class="small">' + (state.passed[6] ? 'Final assessment passed.' : 'Unlocked. Final assessment not yet passed.') + '</p>' +
+      '<button type="button" class="btn block" data-action="go" data-view="mod6">Open Module 6</button>' +
+      (finished() ? '<button type="button" class="btn ghost block" data-action="go" data-view="done">View completion card</button>' : '') +
+      '</article>'
+    : '<article class="journey locked">' + head6 +
+      '<p class="lock-note" id="lockNote">' + icon('lock') + '<span>Pass Module 5 Applied Assessment &amp; Case Scenario to unlock.</span></p>' +
+      '<button type="button" class="btn ghost block" data-action="explain" aria-expanded="false" aria-controls="gateBanner">' + icon('lock') + 'Module 6 is locked</button>' +
+      '<div class="gate-banner" id="gateBanner" role="status" hidden><p class="small">Module 6 builds on the standards. Answer at least 3 of the 4 items in the Module 5 assessment correctly and it opens automatically. Missed questions can be retried.</p>' +
+      '<button type="button" class="btn block" data-action="go" data-view="mod5" data-target="gate5">Go to the assessment</button></div></article>';
+
+  $('#journeys').innerHTML = m5 + m6;
+}
+
+/* ---------- Module 5 standards ---------- */
+function standardCard(s, part, i) {
+  const id = part + '-' + (i + 1);
+  let body = '<blockquote>“' + s.q + '”</blockquote>';
+  if (s.text || s.subs) body += '<p class="label">Interpretation</p>';
+  if (s.text) body += '<p>' + s.text + '</p>';
+  if (s.subs) body += '<ul class="subs">' + s.subs.map(x => '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>').join('') + '</ul>';
+  if (s.lists) body += s.lists.map(l => '<p class="label">' + l[0] + '</p>' + ol(l[1])).join('');
+
+  return '<article class="std" data-id="' + id + '" data-part="' + part + '">' +
+    '<h4><button type="button" class="std-head" data-action="toggle" aria-expanded="false" aria-controls="std-' + id + '">' +
+    '<span class="std-no">' + String(i + 1).padStart(2, '0') + '</span><span class="std-title">' + s.title + '</span>' + icon('chev', 'chev') + '</button></h4>' +
+    '<div class="fold" id="std-' + id + '"><div><div class="std-body">' + body + '</div></div></div>' +
+    '<div class="std-foot"><button type="button" class="mark" data-action="mark" aria-pressed="false">' +
+    '<span class="box">' + icon('check') + '</span><span class="mark-text">Mark Reviewed</span></button></div></article>';
+}
+
+function buildStandards() {
+  $('#standards').innerHTML =
+    '<h3 class="part-title" data-part="1">Part I: Physical Therapy Services</h3>' + PART1.map((s, i) => standardCard(s, 1, i)).join('') +
+    '<h3 class="part-title" data-part="2">Part II: Physical Therapy Practitioners</h3>' + PART2.map((s, i) => standardCard(s, 2, i)).join('') +
+    '<div class="empty" id="noResults" hidden><p>No standard matches that search.</p><button type="button" class="btn ghost" data-action="clear" style="margin-top:12px">Clear search and filter</button></div>';
+  $$('.std').forEach(card => { paintMark(card); });
+  applyFilter();
+}
+
+function paintMark(card) {
+  const on = !!state.reviewed[card.dataset.id];
+  const btn = card.querySelector('.mark');
+  btn.setAttribute('aria-pressed', on);
+  btn.querySelector('.mark-text').textContent = on ? 'Reviewed' : 'Mark Reviewed';
+}
+
+function applyFilter() {
+  const term = $('#search').value.trim().toLowerCase();
+  const shown = { 1:0, 2:0 };
+  $$('.std').forEach(card => {
+    const hit = (state.filter === 'all' || state.filter === card.dataset.part) &&
+      (!term || card.querySelector('.std-title').textContent.toLowerCase().includes(term) ||
+        card.querySelector('.std-body').textContent.toLowerCase().includes(term));
+    card.hidden = !hit;
+    if (hit) shown[card.dataset.part]++;
+  });
+  $$('.part-title').forEach(h => { h.hidden = !shown[h.dataset.part]; });
+  const total = shown[1] + shown[2];
+  $('#noResults').hidden = total > 0;
+  $('#resultCount').textContent = 'Showing ' + total + ' of ' + TOTAL_STD;
+  $$('#seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === state.filter));
+}
+
+/* ---------- Assessments ---------- */
+function questionHTML(q) {
+  const a = state.answers[q.id];
+  const chosen = a && a.choice !== null ? a.choice : null;
+  const answered = chosen !== null;
+  const right = answered && chosen === q.answer;
+
+  const opts = q.options.map((o, i) => {
+    let cls = 'opt', mark = String.fromCharCode(65 + i), note = '';
+    if (answered && i === chosen) {
+      cls += right ? ' right' : ' wrong';
+      note = '<span class="sr">' + (right ? ' (your answer, correct)' : ' (your answer, not correct)') + '</span>';
+    }
+    return '<button type="button" class="' + cls + '" data-action="answer" data-q="' + q.id + '" data-i="' + i + '"' + (answered ? ' disabled' : '') + '>' +
+      '<span class="key">' + mark + '</span><span>' + o[0] + note + '</span></button>';
+  }).join('');
+
+  let fb = '';
+  if (answered) {
+    fb = '<div class="fb ' + (right ? 'right' : 'wrong') + '" id="fb-' + q.id + '">' +
+      '<p class="fb-head">' + icon(right ? 'check' : 'cross') + (right ? 'Correct' : 'Not quite') + '</p>' +
+      '<p>' + (right ? q.why : q.options[chosen][1]) + '</p>' +
+      '<p class="cite">' + (right ? '' : 'Review: ') + q.cite + '</p>' +
+      (right ? '' : '<button type="button" class="btn ghost" data-action="retry" data-q="' + q.id + '">Try again</button>') + '</div>';
+  }
+  return '<div class="q' + (q.isCase ? ' case' : '') + '" role="group" aria-labelledby="st-' + q.id + '">' +
+    '<p class="q-kind">' + q.kind + '</p>' +
+    (q.scenario ? '<p class="scenario">' + q.scenario + '</p>' : '') +
+    '<p class="stem" id="st-' + q.id + '">' + q.stem + '</p><div class="opts">' + opts + '</div>' + fb + '</div>';
+}
+
+function gateHTML(mod) {
+  const set = QUIZ[mod], n = set.items.length, got = score(mod);
+  let html = '<div class="section-head"><h3>' + (mod === 5 ? 'Module 5 Applied Assessment &amp; Case Scenario' : 'Final Applied Assessment &amp; Case Scenarios') + '</h3>' +
+    '<p class="small muted">' + (mod === 5
+      ? 'Three applied questions and one case. Score at least 3 of 4 to unlock Module 6.'
+      : 'Three applied questions and two cases. Score at least 4 of 5 to complete the course.') + ' Missed items can be retried.</p></div>' +
+    '<div class="score-line" role="status"><span>' + (state.passed[mod] ? 'Passed' : 'Correct answers needed: ' + set.pass) + '</span>' +
+    '<span class="num">' + got + ' / ' + n + '</span></div>' +
+    set.items.map(questionHTML).join('');
+
+  if (state.passed[mod]) {
+    html += mod === 5
+      ? '<div class="unlock" id="unlock5">' + icon('open', 'big') + '<h3>Module 6 is unlocked</h3><p>You passed the standards assessment. Clinical and ethical decision making is now open.</p>' +
+        '<button type="button" class="btn block" data-action="go" data-view="mod6">Start Module 6</button></div>'
+      : '<div class="unlock" id="unlock6">' + icon('check', 'big') + '<h3>Course complete</h3><p>You passed both assessments. Your completion card is ready.</p>' +
+        '<button type="button" class="btn block" data-action="go" data-view="done">View completion card</button></div>';
+  }
+  return html;
+}
+
+const renderGate = mod => { const el = document.getElementById('gate' + mod); if (el) el.innerHTML = gateHTML(mod); };
+
+/* ---------- Module 6 ---------- */
+function renderMod6() {
+  const locked = !unlocked();
+  $('#m6Locked').hidden = !locked;
+  $('#m6Content').hidden = locked;
+
+  if (locked) {
+    $('#m6Content').innerHTML = '';
+    $('#m6Locked').innerHTML = '<div class="mod-head"><h2>Clinical &amp; Ethical Decision Making</h2></div>' +
+      '<div class="gate-banner" role="status"><p class="lock-note">' + icon('lock') + '<span><strong>This module is locked.</strong> Pass Module 5 Applied Assessment &amp; Case Scenario to unlock.</span></p>' +
+      '<p class="small">You need 3 of 4 correct. Missed questions can be retried.</p>' +
+      '<button type="button" class="btn block" data-action="go" data-view="mod5" data-target="gate5">Go to the assessment</button></div>';
+    return;
+  }
+
+  const nav = [['s-found','Foundations'],['s-steps','7 steps'],['s-skills','Factors &amp; skills'],['s-types','Types'],['s-pillars','Ethics pillars'],['gate6','Assessment']];
+
+  $('#m6Content').innerHTML =
+    '<div class="mod-head"><h2>Clinical &amp; Ethical Decision Making</h2><p class="muted">Module 6. How choices are made with patients, and the ethics that bound them.</p></div>' +
+    '<div class="jump">' + nav.map(n => '<button type="button" data-action="jump" data-target="' + n[0] + '">' + n[1] + '</button>').join('') + '</div>' +
+
+    '<div class="stack" id="s-found"><h3>Foundations</h3>' +
+      panel('Medical Decision Making', ul([
+        'The process of jointly making healthcare choices between physicians and patients, considering factors such as disease staging, genetics, lifestyles, and preferences, to empower patients and improve the effectiveness of healthcare intervention.',
+        'Involves choosing tests and treatments based on evidence and on the person’s individual preferences, beliefs, and values.',
+        'Ensures the person understands the risks, benefits, and possible consequences of different options through discussion and information sharing.'])) +
+      panel('Principles of Ethical Decision Making', tiles(['Acting in the public interest','Impartiality, honesty, and fairness','Diligence, consistency, and timeliness','Respect for the interests, rights, and safety of others'])) +
+      panel('Purpose of Clinical Decision Making', ul(['Define the choices available for treatment or prevention of illness.','Maximize expected health benefits given the probable outcomes of each choice.'])) +
+      panel('How to Set a Clinical Decision Making', ol(['Determine your probabilities.','Gather data by further evaluating the patient.','Update your probabilities based on the gathered data.','Consider an intervention to see whether it crosses your treatment threshold.'])) +
+    '</div>' +
+
+    '<div class="stack" id="s-steps"><h3>The 7-step process</h3><div>' +
+      GROUPS.map(g => '<div class="step-group"><span>' + g[0] + '</span><div class="step-btns">' +
+        g[1].map(i => '<button type="button" data-action="step" data-i="' + i + '" aria-controls="stepPanel" aria-label="Step ' + (i + 1) + ': ' + STEPS[i][0] + '">0' + (i + 1) + '</button>').join('') +
+        '</div></div>').join('') +
+    '</div><div class="panel step-panel" id="stepPanel" aria-live="polite"></div></div>' +
+
+    '<div class="stack" id="s-skills"><h3>Factors, methods and skills</h3>' +
+      panel('Factors Influencing Patient Decision Making in Healthcare', ul(['Doctors’/physicians’ personal information (age, gender, culture, faith, race)','Time constraints and workload','Professional interaction with colleagues and staff'])) +
+      panel('Methods for Decision Making', ol(['Define the problem','Identify criteria for judging solutions','Determine the importance of each criterion','Generate alternatives','Evaluate alternatives','Determine the best solution'])) +
+      panel('Personal Skills', '<p><strong>Pattern recognition:</strong> learning from experience</p><p class="label">Critical thinking</p>' +
+        tiles(['Remove emotion from reasoning','Clarify goals','Examine assumptions','Be open-minded','Recognize bias','Evaluate evidence'])) +
+      panel('Professional Skills', tiles(['Problem solving','Leadership','Reasoning','Intuition','Teamwork','Emotional intelligence','Creativity','Time management'])) +
+      panel('How Decision-Making Skills Improve Health', ul(['Thoughtful decisions support positive health behaviors.','Help change unhealthy behaviors.','Encourage intentional decision-making processes.'])) +
+    '</div>' +
+
+    '<div class="stack" id="s-types"><h3>Types and shared decisions</h3>' +
+      panel('Four Types of Decision Making', ol(['Decisions made by providers on behalf of patients','Shared decisions between patients and providers','Evidence-based guidelines incorporating quality of life and patient preferences','Cost-effectiveness analysis for resource allocation decisions'])) +
+      panel('Shared Medical Decision Making', ul(['Collaborative process between patients and providers','Clinical options should reflect patient preferences']) +
+        '<div class="duo"><div><b>Active role</b>Some patients prefer active participation.</div><div><b>Passive role</b>Others prefer passive roles.</div></div>' +
+        '<p><strong>Decision aids</strong> may improve individual decisions.</p>') +
+    '</div>' +
+
+    '<div class="stack" id="s-pillars"><h3>Four pillars of medical ethics</h3>' +
+      '<div class="ptabs" role="tablist" aria-label="Ethics pillars">' +
+        PILLARS.map((p, i) => '<button type="button" role="tab" id="pt' + i + '" data-action="pillar" data-i="' + i + '" aria-controls="pillarPanel">' + p[0] + '</button>').join('') +
+      '</div><div class="panel" role="tabpanel" id="pillarPanel" tabindex="0"></div></div>' +
+
+    '<div class="gate stack" id="gate6"></div>';
+
+  paintStep();
+  paintPillar();
+  renderGate(6);
+}
+
+function paintStep() {
+  const i = state.step, s = STEPS[i];
+  $$('.step-btns button').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.i) === i));
+  $('#stepPanel').innerHTML =
+    '<p class="label">Step ' + (i + 1) + ' of 7</p><h4>' + s[0] + '</h4>' + ul(s[1]) +
+    '<div class="step-nav"><button type="button" class="btn ghost" data-action="step" data-i="' + (i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>Previous</button>' +
+    '<button type="button" class="btn ghost" data-action="step" data-i="' + (i + 1) + '"' + (i === 6 ? ' disabled' : '') + '>Next step</button></div>';
+}
+
+function paintPillar() {
+  $$('.ptabs button').forEach(b => {
+    const on = Number(b.dataset.i) === state.pillar;
+    b.setAttribute('aria-selected', on);
+    b.tabIndex = on ? 0 : -1;
+  });
+  const p = PILLARS[state.pillar];
+  $('#pillarPanel').setAttribute('aria-labelledby', 'pt' + state.pillar);
+  $('#pillarPanel').innerHTML = '<h4>' + p[0] + '</h4>' + p[1];
+}
+
+/* ---------- Completion card ---------- */
+function renderDone() {
+  const total = score(5) + score(6), ft = firstTry();
+  const level = ft >= 8 ? 'Distinction' : ft >= 6 ? 'Proficient' : 'Competent';
+  const rows = [
+    ['Student ID', '<span class="mono">25101435</span>'],
+    ['Group', 'Extra 28'],
+    ['Instructor', 'Ass. Prof. Aya Khalil'],
+    ['Module 5 score', '<span class="mono">' + score(5) + ' / 4</span>'],
+    ['Module 6 score', '<span class="mono">' + score(6) + ' / 5</span>'],
+    ['Combined score', '<span class="mono">' + total + ' / 9 (' + Math.round(total / 9 * 100) + '%)</span>'],
+    ['Correct on first try', '<span class="mono">' + ft + ' / 9</span>'],
+    ['Standards reviewed', '<span class="mono">' + reviewedCount() + ' / ' + TOTAL_STD + '</span>'],
+    ['Completed', '<span class="mono">' + state.completedOn + '</span>']
+  ];
+  $('#view-done').innerHTML =
+    '<div class="cert"><div class="cert-in"><h2>Completion Summary</h2>' +
+    '<p class="small muted">Ethics in Physical Therapy, Modules 5 &amp; 6</p>' +
+    '<p class="who">Awad Mohamed Abdelhamid</p>' +
+    '<p class="small">completed International Standards for Physical Therapy Services and Clinical &amp; Ethical Decision Making.</p>' +
+    '<p class="level">Mastery: ' + level + '</p>' +
+    '<p class="small muted">Based on first-try answers: 8–9 Distinction, 6–7 Proficient, under 6 Competent.</p>' +
+    '<dl>' + rows.map(r => '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>').join('') + '</dl></div></div>' +
+    '<div class="stack no-print"><button type="button" class="btn block" data-action="print">' + icon('print') + 'Print or save as PDF</button>' +
+    '<div id="resetDone"></div></div>';
+  renderReset('#resetDone');
+}
+
+/* ---------- Reset with inline confirmation ---------- */
+function renderReset(sel, asking) {
+  const box = $(sel);
+  box.innerHTML = asking
+    ? '<div class="confirm" role="group" aria-label="Confirm reset"><p>Erase reviewed standards, quiz answers and unlocked modules on this device? This cannot be undone.</p>' +
+      '<div class="row"><button type="button" class="btn warn" data-action="reset-yes">Yes, erase progress</button>' +
+      '<button type="button" class="btn ghost" data-action="reset-no">Keep progress</button></div></div>'
+    : '<button type="button" class="btn warn block" data-action="reset-ask">Reset All Progress</button>';
+  box.dataset.reset = '1';
+}
+
+function resetAll() {
+  const theme = state.theme;
+  state = Object.assign(fresh(), { theme:theme });
+  $('#search').value = '';
+  $('#m6Content').innerHTML = '';
+  $('#view-done').innerHTML = '';
+  buildStandards();
+  renderGate(5);
+  show('overview');
+}
+
+/* ---------- Events ---------- */
+const ACTIONS = {
+  go: el => show(el.dataset.view, el.dataset.target),
+  jump: el => jump(el.dataset.target),
+  explain: el => {
+    const banner = $('#gateBanner');
+    banner.hidden = !banner.hidden;
+    el.setAttribute('aria-expanded', !banner.hidden);
+  },
+  toggle: el => {
+    const open = el.closest('.std').classList.toggle('open');
+    el.setAttribute('aria-expanded', open);
+  },
+  mark: el => {
+    const card = el.closest('.std'), id = card.dataset.id;
+    if (state.reviewed[id]) delete state.reviewed[id]; else state.reviewed[id] = true;
+    save(); paintMark(card); renderChrome();
+  },
+  clear: () => { $('#search').value = ''; state.filter = 'all'; save(); applyFilter(); },
+  answer: el => {
+    const id = el.dataset.q, q = ALL_Q.find(x => x.id === id);
+    const mod = QUIZ[5].items.includes(q) ? 5 : 6;
+    if (mod === 6 && !unlocked()) return;
+    const choice = Number(el.dataset.i);
+    const prev = state.answers[id];
+    state.answers[id] = { choice:choice, first: prev ? prev.first : choice === q.answer };
+    const justPassed = !state.passed[mod] && score(mod) >= QUIZ[mod].pass;
+    if (justPassed) {
+      state.passed[mod] = true;
+      if (mod === 6) state.completedOn = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+    }
+    save(); renderGate(mod); renderChrome();
+    if (justPassed) jump('unlock' + mod);
+    else {
+      const fb = document.getElementById('fb-' + id);
+      fb.setAttribute('tabindex', '-1');
+      fb.focus({ preventScroll:true });
+      fb.scrollIntoView({ block:'nearest' });
+    }
+  },
+  retry: el => {
+    const id = el.dataset.q, mod = QUIZ[5].items.some(x => x.id === id) ? 5 : 6;
+    state.answers[id].choice = null;
+    save(); renderGate(mod);
+    document.querySelector('[data-action="answer"][data-q="' + id + '"]').focus();
+  },
+  step: el => {
+    const fromPanel = !!el.closest('#stepPanel');
+    state.step = Number(el.dataset.i);
+    save(); paintStep();
+    if (fromPanel) document.querySelector('.step-btns button[data-i="' + state.step + '"]').focus({ preventScroll:true });
+  },
+  pillar: el => { state.pillar = Number(el.dataset.i); save(); paintPillar(); },
+  print: () => window.print(),
+  'reset-ask': el => { const box = el.closest('[data-reset]'); renderReset('#' + box.id, true); box.querySelector('[data-action="reset-no"]').focus(); },
+  'reset-no': el => { const box = el.closest('[data-reset]'); renderReset('#' + box.id); box.querySelector('button').focus(); },
+  'reset-yes': () => resetAll()
+};
+
+document.addEventListener('click', e => {
+  const actionEl = e.target.closest('[data-action]');
+  if (actionEl) { ACTIONS[actionEl.dataset.action](actionEl); return; }
+  const tab = e.target.closest('.tab');
+  if (tab) { show(tab.dataset.view); return; }
+  const seg = e.target.closest('#seg button');
+  if (seg) { state.filter = seg.dataset.filter; save(); applyFilter(); }
+});
+
+document.addEventListener('keydown', e => {
+  if (!e.target.matches('[role="tab"]')) return;
+  const move = { ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1 }[e.key];
+  if (!move) return;
+  e.preventDefault();
+  state.pillar = (state.pillar + move + PILLARS.length) % PILLARS.length;
+  save(); paintPillar();
+  document.getElementById('pt' + state.pillar).focus();
+});
+
+$('#search').addEventListener('input', applyFilter);
+$('#themeBtn').addEventListener('click', () => {
+  state.theme = state.theme === 'night' ? 'paper' : 'night';
+  save(); renderChrome();
+});
+
+/* ---------- Start ---------- */
+buildStandards();
+renderGate(5);
+show(state.view);
+})();
+</script>
+</body>
+</html>
